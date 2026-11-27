@@ -1,74 +1,35 @@
-import os
+from src.config import carregar_configuracao
+from src.classifier import classificar_solicitacao
 
-from google import genai
-from dotenv import load_dotenv
+def main():
+    """Executa a aplicação de classificação de solicitações."""
 
-load_dotenv()
+    solicitacao = input("Digite sua solicitação: ").strip()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+    if not solicitacao:
+        print("\nErro: a solicitação não pode ser vazia.")
+        return
 
-if not API_KEY:
-    raise ValueError("GEMINI_API_KEY não encontrada.")
+    try:
+        client = carregar_configuracao()
 
-client = genai.Client()
+        resultado = classificar_solicitacao(client, solicitacao)
 
-solicitacao = input("Digite sua solicitação: ")
+        print("\nResultado da classificação:")
+        print(resultado)
 
-prompt = f"""
-Você é um classficador de solicitações de suporte de atendimento.
+    except ValueError as erro:
+        print(f"\nErro: {erro}")
 
-Analise a mensagem do usuário e classifique em uma categoria.
 
-1.Uma categoria:
-- Cobrança
-- Acesso
-- Dúvida
-- Bug 
-- Solicitação
-- Suporte Técnico
-- Cancelamento
-- Outros
 
-2. Uma prioridade:
--Baixa
--Média
--Alta
+    except Exception:
+        print("\nNão foi possível processar sua solicitação. "
+            "Verifique sua conexão e tente novamente."
+        )
 
-Critérios da classificação:
-
-- Cobrança: pagamentos, faturas, valores, boletos, cobranças.
-- Acesso: login, senha, permissão, autenticação.
-- Dúvida: perguntas, esclarencimentos.
-- Bug: erros, comportamentos inesperados.
-- Solicitação: pedidos de serviços, alterações.
-- Suporte técnico: problemas com dispositivos, configurações, instalações.
-- Cancelamento: encerramento de pedidos ou serviços.
-- Outros: mensagens que não se encaixam nas categorias acima.
-
-Prioridade:
-
--Baixa: situação sem urgência ou de impacto signicativo.
--Média: situação que exige atenção, mas que pode continuar utilizando o serviço.
--Alta: situação que impede uma atividade importante ou causa grande impacto significativo.
-
-Observação: 
-Não considere automaticamente toda reclamação como prioridade alta.
-Não invente outras categorias que não estejam na mensagem.
-
-Retorne neste formato:
-
-Categoria: [categoria]
-Prioridade: [prioridade]
-
-Mensagem do Usuário: {solicitacao}
-"""
-
-response = client.models.generate_content(
-    model="gemini-3.5-flash-lite", contents = prompt
-)
-
-print("\nResultado da categoria:")
-print(response.text.strip())
+if __name__ == "__main__":
+    main()
 
 
 
