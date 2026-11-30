@@ -21,11 +21,9 @@ def main():
     except ValueError as erro:
         print(f"\nErro: {erro}")
 
-
-
     except Exception:
-        print("\nNão foi possível processar sua solicitação. "
-            "Verifique sua conexão e tente novamente."
+        print("\nOcorreu um erro inesperado ao processar sua solicitação. "
+            "Tente novamente mais tarde."
         )
 
 if __name__ == "__main__":
