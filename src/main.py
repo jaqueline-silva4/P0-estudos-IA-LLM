@@ -11,9 +11,9 @@ def main():
         return
 
     try:
-        client = carregar_configuracao()
+       cliente, modelo, configuracao_geracao = carregar_configuracao()
 
-        resultado = classificar_solicitacao(client, solicitacao)
+       resultado = classificar_solicitacao(cliente, modelo, configuracao_geracao, solicitacao)
 
         print("\nResultado da classificação:")
         print(resultado)

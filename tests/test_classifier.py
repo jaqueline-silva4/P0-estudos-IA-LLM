@@ -5,6 +5,12 @@ from unittest.mock import MagicMock
 from google.genai.errors import ClientError, ServerError
 from src.classifier import preparar_prompt, classificar_solicitacao, validar_resposta
 
+MODELO_TESTE = "gemini-teste"
+CONFIGURACAO_TESTE = MagicMock()
+
+def executar_classificacao(cliente, solicitacao):
+    return classificar_solicitacao(cliente, MODELO_TESTE, CONFIGURACAO_TESTE, solicitacao)
+
 def test_preparar_prompt():
     solicitacao = "Não consigo acessar minha conta."
 
@@ -20,22 +26,27 @@ def test_classificar_solicitacao_com_sucesso():
         "Categoria: Acesso\nPrioridade: Alta"
     )
 
-    resultado = classificar_solicitacao(client, "Não consigo acessar minha conta.")
+    resultado = executar_classificacao(client, "Não consigo acessar minha conta.")
 
     assert resultado == "Categoria: Acesso\nPrioridade: Alta"
     client.models.generate_content.assert_called_once()
 
+    argumentos = client.models.generate_content.call_args.kwargs
+
+    assert argumentos["model"] == MODELO_TESTE
+    assert argumentos["config"] is CONFIGURACAO_TESTE
+
 def test_classificar_solicitacao_vazia():
     client = MagicMock()
     with pytest.raises(ValueError, match="não pode estar vazia"):
-        classificar_solicitacao(client, "")
+        executar_classificacao(client, "")
     client.models.generate_content.assert_not_called()
 
 def test_classificar_solicitacao_resposta_vazia():
     client = MagicMock()
     client.models.generate_content.return_value.text = "   "
     with pytest.raises(ValueError, match="resposta vazia"):
-        classificar_solicitacao(client, "Não consigo acessar minha conta.")
+        executar_classificacao(client, "Não consigo acessar minha conta.")
 
 @pytest.mark.parametrize("codigo", [401, 403])
 def test_classificar_solicitacao_chave_invalida(codigo):
@@ -46,7 +57,7 @@ def test_classificar_solicitacao_chave_invalida(codigo):
     )
 
     with pytest.raises(ValueError, match="Chave da API Gemini inválida"):
-        classificar_solicitacao(client, "Não consigo acessar minha conta.")
+        executar_classificacao(client, "Não consigo acessar minha conta.")
 
 def test_classificar_solicitacao_limite_atingido():
     client = MagicMock()
@@ -56,7 +67,7 @@ def test_classificar_solicitacao_limite_atingido():
     )
 
     with pytest.raises(ValueError, match="Limite de solicitações"):
-        classificar_solicitacao(client, "Não consigo acessar minha conta.")
+        executar_classificacao(client, "Não consigo acessar minha conta.")
 
 def test_classificar_solicitacao_servico_indisponivel():
     client = MagicMock()
@@ -66,7 +77,7 @@ def test_classificar_solicitacao_servico_indisponivel():
     )
 
     with pytest.raises(ValueError, match="temporariamente indisponível"):
-        classificar_solicitacao(client, "Não consigo acessar minha conta.")
+        executar_classificacao(client, "Não consigo acessar minha conta.")
 
 def test_classificar_solicitacao_timeout():
     client = MagicMock()
@@ -74,7 +85,7 @@ def test_classificar_solicitacao_timeout():
     client.models.generate_content.side_effect = httpx2.ReadTimeout("Tempo limite excedido")
 
     with pytest.raises(ValueError, match="excedeu o tempo limite"):
-        classificar_solicitacao(client, "Não consigo acessar minha conta.")
+        executar_classificacao(client, "Não consigo acessar minha conta.")
 
 def test_classificar_solicitacao_falha_conexao():
     client = MagicMock()
@@ -82,7 +93,7 @@ def test_classificar_solicitacao_falha_conexao():
     client.models.generate_content.side_effect = httpx2.ConnectError("Falha na conexão")
 
     with pytest.raises(ValueError, match="Falha na comunicação com o Gemini"):
-        classificar_solicitacao(client, "Não consigo acessar minha conta.")
+        executar_classificacao(client, "Não consigo acessar minha conta.")
 
 def test_validar_resposta_sucesso():
     resposta = "Categoria: Acesso\nPrioridade: Alta"
@@ -94,7 +105,6 @@ def test_validar_resposta_categoria_invalida():
 
     with pytest.raises(ValueError, match="categoria inválida"):
         validar_resposta(resposta)
-
 
 def test_validar_resposta_prioridade_invalida():
     resposta = "Categoria: Acesso\nPrioridade: Urgente"
