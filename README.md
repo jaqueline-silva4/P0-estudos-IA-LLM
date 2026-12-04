@@ -130,6 +130,7 @@ P0-estudos-IA-LLM/
 
 | Arquivo | Responsabilidade |
 |---|---|
+| `src/__init__.py` | Define a pasta src como pacote python. |
 | `src/main.py` | Ponto de entrada da aplicação, interação com o usuário e registro dos logs. |
 | `src/config.py` | Carregamento e validação das configurações necessárias para acessar a API Gemini. |
 | `src/classifier.py` | Preparação do prompt, comunicação com o Gemini e validação da resposta. |
