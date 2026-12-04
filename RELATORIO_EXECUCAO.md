@@ -23,6 +23,8 @@ No nível avançado, foram adicionadas melhorias na configuração e execução 
 ### 2.2 Testes automatizados
 **Decisão:** utilizar pytest e mocks nos testes.
 
+**Alternativas consideradas:** realizar apenas testes manuais utilizando chamadas reais ao Gemini.
+
 **Justificativa:** os testes permitem verificar o comportamento da aplicação sem depender de chamadas reais à API em cada execução.
 
 ### 2.3 Organização do código
@@ -99,57 +101,26 @@ A chamada à API foi concluída com sucesso, retornando uma resposta válida par
 
 ## 5. Problemas Encontrados e Tratamento
 
-Durante o desenvolvimento, foram encontrados problemas relacionados à integração com a API Gemini e à organização dos módulos Python.
+Durante o desenvolvimento, foram encontrados
+problemas relacionados à integração com a API Gemini, à organização dos módulos Python e à confiabilidade das respostas.
 
-### 5.1 Erro no Parâmetro da Chamada à API
+### 5.1 Integração com a API
+A integração com o modelo de linguagem escolhido exigiu adequações na comunicação com o SDK e na estrutura das requisições. Os ajustes foram realizados conforme a partir da análise dos erros durante a execução.
 
-Durante a integração com o Gemini, ocorreu um erro devido à utilização de um argumento incorreto na chamada de geração de conteúdo.
+### Organização e estruturação do projeto
+Durante o desenvolvimento do projeto, a divisão da aplicação em módulos exigiu mais atenção à organização dos imports e à forma de execução do projeto, pois até mesmo uma simples falta de identação, ocasionava erros.
 
-**Como foi identificado:** o problema foi identificado por meio da mensagem de erro apresentada durante a execução da aplicação.
-
-**Como foi tratado:** o argumento utilizado na chamada foi corrigido para `contents`, conforme esperado pelo SDK do Google Gen AI.
-
-**Resultado:** a aplicação voltou a realizar a chamada ao modelo corretamente.
-
-### 5.2 Problemas de Importação dos Módulos
-
-Durante a reorganização do projeto, ocorreram problemas relacionados à importação dos módulos Python.
-
-**Como foi identificado:** foram observadas mensagens de erro de importação durante a execução da aplicação.
-
-**Como foi tratado:** os imports foram ajustados para utilizar a estrutura de pacote, como `from src.config import carregar_configuracao`.
-
-**Resultado:** a aplicação passou a ser executada corretamente por meio do comando `python -m src.main`.
-
-### 5.3 Problemas na Organização dos Testes
-
-Durante a criação dos testes de configuração, foi identificado um problema de indentação que fazia com que algumas funções de teste ficassem aninhadas indevidamente.
-
-**Como foi identificado:** a estrutura do arquivo de testes foi revisada após a execução do pytest.
-
-**Como foi tratado:** a indentação das funções foi corrigida, permitindo que os testes fossem reconhecidos e executados individualmente.
-
-**Resultado:** os testes passaram a ser executados corretamente, totalizando 19 testes aprovados.
+### Confiabilidade das respostas
+Um dos principais desafios foi garantir que a aplicação não tratasse apenas respostas válidas do modelo, mas também situações de falha na comunicação e respostas fora do formato esperado. Para isso, foram implementadas validações e mecanismos de tratamento de erros, verificadas por meio dos testes automatizados.
 
 ## 6. Uso de Inteligência Artificial
 
-A Inteligência Artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto.
-
-A ferramenta ChatGPT foi utilizada para auxiliar na compreensão de conceitos, na organização do código, na identificação e correção de erros, na elaboração de testes automatizados e na documentação da aplicação.
-
-As sugestões fornecidas foram analisadas e adaptadas conforme as necessidades do projeto. As alterações foram verificadas por meio da execução da aplicação, da análise das mensagens de erro e da realização dos testes automatizados.
-
-O uso da Inteligência Artificial contribuiu para o aprendizado, mas a validação do código e dos resultados foi realizada por meio de testes e execução prática.
+A Inteligência Artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto. A ferramenta ChatGPT foi utilizada para auxiliar na compreensão de conceitos, na organização do código, na identificação e correção de erros, na elaboração de testes automatizados e na documentação da aplicação. As sugestões fornecidas foram analisadas e adaptadas conforme as necessidades do projeto. As alterações foram verificadas por meio da execução da aplicação, da análise das mensagens de erro e da realização dos testes automatizados. O uso da Inteligência Artificial contribuiu para o aprendizado, mas a validação do código e dos resultados foi realizada por meio de testes e execução prática.
 
 ## 7. Reflexão Final
 
-O desenvolvimento do projeto P0 contribuiu para ampliar os conhecimentos em Python e na integração de aplicações com modelos de linguagem.
+O desenvolvimento do projeto P0 contribuiu para ampliar os conhecimentos em Python e na integração de aplicações com modelos de linguagem. Ao longo dos níveis básico, intermediário e avançado, foi possível compreender melhor a importância da organização do código, da separação de responsabilidades, da configuração por variáveis de ambiente, do tratamento de erros e da realização de testes automatizados. Também foi possível desenvolver habilidades relacionadas à identificação e resolução de problemas, à utilização de bibliotecas externas e à documentação de projetos.
 
-Ao longo dos níveis básico, intermediário e avançado, foi possível compreender melhor a importância da organização do código, da separação de responsabilidades, da configuração por variáveis de ambiente, do tratamento de erros e da realização de testes automatizados.
-
-Também foi possível desenvolver habilidades relacionadas à identificação e resolução de problemas, à utilização de bibliotecas externas e à documentação de projetos.
-
-Como possibilidades de melhoria futura, podem ser consideradas a implementação de uma interface gráfica, a persistência das solicitações classificadas, a ampliação das categorias de atendimento e a criação de mecanismos para avaliar a qualidade das classificações geradas pelo modelo.
 
 
 
