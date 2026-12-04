@@ -3,10 +3,10 @@
 ## 1. Evolução do Projeto
 
 ### 1.1 Nível Básico
-No nível básico, foi desenvolvida a primeira versão do classificador de solicitações utilizando a API do google gemini. Foram implementados: entrada de solicitações por meio do terminal; classificação por categoria e prioridade; integração com a API Gemini e configuração da chave de API por meio da variável de ambiente.
+No nível básico, foi desenvolvida a primeira versão do classificador de solicitações utilizando a API do Google Gemini. Foram implementados: entrada de solicitações por meio do terminal; classificação por categoria e prioridade; integração com a API Gemini e configuração da chave de API por meio da variável de ambiente.
 
 ### 1.2 Nível Intermediário
-No nível intermediário, o projeto foi reorganizado para melhorar sua estrutura e manutenção. Foram implementados: separação das responsabilidades entre os módulos; validação das entradas e respostas do modelo; tratamente de erros da API e testes automatizados com pytest.
+No nível intermediário, o projeto foi reorganizado para melhorar a sua estrutura e manutenção. Foram implementados: separação das responsabilidades entre os módulos; validação das entradas e respostas do modelo; tratamento de erros da API e testes automatizados com pytest.
 
 ### 1.3 Nível Avançado
 No nível avançado, foram adicionadas melhorias na configuração e execução da aplicação. Foram implementados: configuração do modelo Gemini por variável de ambiente; configuração da temperatura e do limite de tokens; registro de eventos por meio de logging; ampliação dos testes automatizados e documentação das dependências e versões utilizadas.
@@ -14,7 +14,7 @@ No nível avançado, foram adicionadas melhorias na configuração e execução 
 ## 2. Decisões Técnicas
 
 ### 2.1 Utilização do Google Gemini
-**Decisão:** utilizar o google Gemini como modelo de linguagem.
+**Decisão:** utilizar o Google Gemini como modelo de linguagem.
 
 **Alternativa considerada:** desenvolvimento de um classificador baseado em regras ou utilização de outro provedor de LLM.
 
@@ -108,9 +108,9 @@ problemas relacionados à integração com a API Gemini, à organização dos m�
 A integração com o modelo de linguagem escolhido exigiu adequações na comunicação com o SDK e na estrutura das requisições. Os ajustes foram realizados conforme a partir da análise dos erros durante a execução.
 
 ### 4.2 Organização e estruturação do projeto
-Durante o desenvolvimento do projeto, a divisão da aplicação em módulos exigiu mais atenção à organização dos imports e à forma de execução do projeto, pois até mesmo uma simples falta de identação, ocasionava erros.
+Durante o desenvolvimento do projeto, a divisão da aplicação em módulos exigiu mais atenção à organização dos imports e à forma de execução do projeto, pois até mesmo uma simples falta de indentação, ocasionava erros.
 
-### 4.3  Confiabilidade das respostas
+### 4.3 Confiabilidade das respostas
 Um dos principais desafios foi garantir que a aplicação não tratasse apenas respostas válidas do modelo, mas também situações de falha na comunicação e respostas fora do formato esperado. Para isso, foram implementadas validações e mecanismos de tratamento de erros, verificadas por meio dos testes automatizados.
 
 ## 5. Uso de Inteligência Artificial
