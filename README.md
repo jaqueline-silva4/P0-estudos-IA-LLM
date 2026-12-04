@@ -4,7 +4,7 @@ Repositório destinado ao desenvolvimento de uma aplicação em Python que utili
 
 ## Sobre o projeto
 
-O projeto consiste em um classificador de solicitações de suporte de atendimento. A aplicação recebe uma mensagem textual pelo terminal e utiliza o modelo de linguagem Google Gemini para identificar sua categoria e prioridade.
+O projeto consiste em um classificador de solicitações de suporte de atendimento. A aplicação recebe uma mensagem textual pelo terminal e utiliza o modelo de linguagem Google Gemini para identificar a sua categoria e prioridade.
 
 O objetivo é auxiliar na triagem e organização dos atendimentos, facilitando a identificação do tipo de solicitação e do nível de urgência.
 
@@ -20,7 +20,7 @@ Equipes de suporte e atendimento que desejam organizar solicitações recebidas 
 
 ## Justificativa para utilização de um LLM
 
-Um Modelo de Linguagem é adequado para este problema porque permite interpretar mensagens escritas em linguagem natural, identificar seu contexto e classificá-las de acordo com categorias e níveis de prioridade previamente definidos.
+Um Modelo de Linguagem é adequado para este problema porque permite interpretar mensagens escritas em linguagem natural, identificar o seu contexto e classificá-las de acordo com categorias e níveis de prioridade previamente definidos.
 
 O Google Gemini foi escolhido por disponibilizar uma API que permite integrar a capacidade de interpretação textual à aplicação Python.
 
@@ -208,7 +208,7 @@ python -m pip install -r requirements.txt
 
 Na raiz do projeto, crie um arquivo chamado `.env`.
 
-Utilize o arquivo `.env.example` como referência, copiando seu conteúdo para o novo arquivo.
+Utilize o arquivo `.env.example` como referência, copiando o seu conteúdo para o novo arquivo.
 
 Configure as variáveis:
 
@@ -297,7 +297,7 @@ A chave da API é carregada a partir da variável de ambiente `GEMINI_API_KEY`, 
 
 O modelo e os parâmetros de geração podem ser alterados por meio das variáveis de ambiente, sem necessidade de modificar o código principal da aplicação.
 
-A aplicação utiliza chamadas reais ao Gemini durante sua execução normal.
+A aplicação utiliza chamadas reais ao Gemini durante a sua execução normal.
 
 ## Testes reais e simulados
 
@@ -399,10 +399,9 @@ Os testes verificam diferentes cenários de sucesso e falha e não exigem uma ch
 
 ## Vídeo de apresentação
 
-Link do vídeo: **[Adicionar link após a publicação do vídeo]**
+Link do vídeo: https://youtu.be/D5E2t5q-L5Q?si=wL_WILoQmWpLgtHA
 
 ## Autor
 
 **Jaqueline da Silva Miranda**
 
-Projeto desenvolvido como parte do percurso de estudos no programa de capacitação TrendsIA, no projeto **P0 - Primeiro Fluxo com LLM**.
