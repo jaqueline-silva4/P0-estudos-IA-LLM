@@ -269,6 +269,26 @@ Categoria: Acesso
 Prioridade: Alta
 ```
 
+### Exemplo de entrada vazia
+
+Quando o usuário não informa uma solicitação, a aplicação identifica a entrada vazia, registra um aviso no log e apresenta uma mensagem de erro.
+
+**Entrada:**
+
+```text
+Digite sua solicitação:
+```
+
+**Saída:**
+
+```text
+WARNING - Solicitação vazia recebida.
+
+Erro: a solicitação não pode ser vazia.
+```
+
+Esse comportamento evita que solicitações sem conteúdo sejam enviadas ao modelo Gemini.
+
 ## Configuração e acesso ao LLM
 
 A integração com o Google Gemini é realizada por meio do Google Gen AI SDK.
