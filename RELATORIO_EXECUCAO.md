@@ -32,7 +32,7 @@ No nível avançado, foram adicionadas melhorias na configuração e execução 
 
 **Justificativa:** separar a configuração, classificação e execução facilita a manutenção, os testes e a compreensão do código.
 
-## 4. Testes e Resultados
+## 3. Testes e Resultados
 
 Os testes automatizados foram realizados utilizando a biblioteca pytest. Foram verificados cenários de sucesso, validação de entradas e respostas, falhas de autenticação, indisponibilidade do serviço, timeout, falhas de conexão e erros de configuração.
 
@@ -44,7 +44,7 @@ python -m pytest -v
 
 Todos os 19 testes executados apresentaram resultado aprovado (`PASSED`).
 
-### 4.1 Testes do arquivo tests/test_classifier.py
+### 3.1 Testes do arquivo tests/test_classifier.py
 
 | Teste | Entrada ou situação | Resultado esperado | Resultado obtido |
 | :---- | :------------------ | :----------------- | :--------------- |
@@ -62,7 +62,7 @@ Todos os 19 testes executados apresentaram resultado aprovado (`PASSED`).
 | `test_validar_resposta_categoria_invalida` | Resposta contendo uma categoria não permitida | Identificar a categoria inválida e rejeitar a resposta | Aprovado (PASSED) |
 | `test_validar_resposta_prioridade_invalida` | Resposta contendo uma prioridade não permitida | Identificar a prioridade inválida e rejeitar a resposta | Aprovado (PASSED) |
 
-### 4.2 Testes do arquivo tests/test_config.py
+### 3.2 Testes do arquivo tests/test_config.py
 
 | Teste | Entrada ou situação | Resultado esperado | Resultado obtido |
 | :---- | :------------------ | :----------------- | :--------------- |
@@ -73,7 +73,7 @@ Todos os 19 testes executados apresentaram resultado aprovado (`PASSED`).
 | `test_configuracao_limite_tokens_invalido` | Limite de tokens configurado com valor não numérico | Identificar o valor inválido e gerar um erro de configuração | Aprovado (PASSED) |
 | `test_configuracao_limite_tokens_nao_positivo` | Limite de tokens igual ou inferior a zero | Rejeitar o valor não positivo | Aprovado (PASSED) |
 
-### 4.3 Resultado Geral
+### 3.3 Resultado Geral
 
 | Descrição | Resultado |
 | :-------- | :-------- |
@@ -99,25 +99,25 @@ Prioridade: Alta
 
 A chamada à API foi concluída com sucesso, retornando uma resposta válida para a solicitação informada.
 
-## 5. Problemas Encontrados e Tratamento
+## 4. Problemas Encontrados e Tratamento
 
 Durante o desenvolvimento, foram encontrados
 problemas relacionados à integração com a API Gemini, à organização dos módulos Python e à confiabilidade das respostas.
 
-### 5.1 Integração com a API
+### 4.1 Integração com a API
 A integração com o modelo de linguagem escolhido exigiu adequações na comunicação com o SDK e na estrutura das requisições. Os ajustes foram realizados conforme a partir da análise dos erros durante a execução.
 
-### Organização e estruturação do projeto
+### 4.2 Organização e estruturação do projeto
 Durante o desenvolvimento do projeto, a divisão da aplicação em módulos exigiu mais atenção à organização dos imports e à forma de execução do projeto, pois até mesmo uma simples falta de identação, ocasionava erros.
 
-### Confiabilidade das respostas
+### 4.3  Confiabilidade das respostas
 Um dos principais desafios foi garantir que a aplicação não tratasse apenas respostas válidas do modelo, mas também situações de falha na comunicação e respostas fora do formato esperado. Para isso, foram implementadas validações e mecanismos de tratamento de erros, verificadas por meio dos testes automatizados.
 
-## 6. Uso de Inteligência Artificial
+## 5. Uso de Inteligência Artificial
 
 A Inteligência Artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto. A ferramenta ChatGPT foi utilizada para auxiliar na compreensão de conceitos, na organização do código, na identificação e correção de erros, na elaboração de testes automatizados e na documentação da aplicação. As sugestões fornecidas foram analisadas e adaptadas conforme as necessidades do projeto. As alterações foram verificadas por meio da execução da aplicação, da análise das mensagens de erro e da realização dos testes automatizados. O uso da Inteligência Artificial contribuiu para o aprendizado, mas a validação do código e dos resultados foi realizada por meio de testes e execução prática.
 
-## 7. Reflexão Final
+## 6. Reflexão Final
 
 O desenvolvimento do projeto P0 contribuiu para ampliar os conhecimentos em Python e na integração de aplicações com modelos de linguagem. Ao longo dos níveis básico, intermediário e avançado, foi possível compreender melhor a importância da organização do código, da separação de responsabilidades, da configuração por variáveis de ambiente, do tratamento de erros e da realização de testes automatizados. Também foi possível desenvolver habilidades relacionadas à identificação e resolução de problemas, à utilização de bibliotecas externas e à documentação de projetos.
 
