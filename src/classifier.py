@@ -3,8 +3,6 @@ import re
 
 from google.genai.errors import APIError, ClientError, ServerError
 
-MODELO = "gemini-3.5-flash-lite"
-
 def preparar_prompt(solicitacao):
     """Prepara as instruções enviadas ao Gemini"""
 
@@ -104,7 +102,7 @@ def validar_resposta(resposta):
 
     return resposta.strip()
 
-def classificar_solicitacao(cliente,solicitacao):
+def classificar_solicitacao(cliente, modelo, configuracao_geracao, solicitacao):
     """Envia uma solicitação para o Gemini e retorna sua classificação."""
 
     if not solicitacao or not solicitacao.strip():
@@ -114,7 +112,7 @@ def classificar_solicitacao(cliente,solicitacao):
 
     try:
         resposta = cliente.models.generate_content(
-            model=MODELO, contents=prompt
+            model=modelo, contents=prompt, config=configuracao_geracao
         )
 
     except ClientError as erro:
